@@ -1,17 +1,13 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>全球觀光統計｜互動式數據儀表板</title>
+<title>全球觀光統計｜互動式數據網頁</title>
 
 <style>
-:root {
-font-family: "Microsoft JhengHei", Arial, sans-serif;
-color: #192436;
-background: #ffffff;
-}
 
 * {
 box-sizing: border-box;
@@ -19,62 +15,62 @@ box-sizing: border-box;
 
 body {
 margin: 0;
+font-family: Arial, "Microsoft JhengHei", sans-serif;
+background: #ffffff;
+color: #243247;
 }
 
-main {
-max-width: 1180px;
+.container {
+max-width: 1200px;
 margin: auto;
-padding: 28px 24px 50px;
+padding: 40px 25px;
 }
 
 header {
-border-bottom: 1px solid #e7ebf0;
-padding-bottom: 24px;
+border-bottom: 1px solid #e5eaf0;
+padding-bottom: 28px;
+margin-bottom: 30px;
+}
+
+.english-title {
+font-size: 12px;
+letter-spacing: 3px;
+color: #6685a5;
+font-weight: bold;
 }
 
 h1 {
-font-size: clamp(26px, 3vw, 39px);
-margin: 9px 0;
+font-size: 36px;
+margin: 15px 0 10px;
+}
+
+.subtitle {
+color: #718096;
+font-size: 15px;
+line-height: 1.8;
 }
 
 h2 {
-font-size: 20px;
-margin: 0 0 14px;
-}
-
-.eyebrow {
-letter-spacing: 0.16em;
-color: #58718a;
-font-size: 12px;
-font-weight: 800;
-}
-
-.sub,
-.hint {
-color: #64748b;
-line-height: 1.7;
+font-size: 21px;
+margin-top: 0;
 }
 
 .controls {
 display: flex;
-flex-wrap: wrap;
 align-items: center;
+flex-wrap: wrap;
 gap: 12px;
-margin: 24px 0;
-}
-
-.controls label {
-font-weight: 700;
+margin-bottom: 25px;
 }
 
 select,
 button {
-border: 1px solid #cbd5e1;
+padding: 10px 13px;
+border: 1px solid #d6dfe8;
+border-radius: 8px;
 background: white;
-border-radius: 9px;
-padding: 10px 12px;
-font-size: 15px;
-color: #18283d;
+font-size: 14px;
+color: #243247;
 }
 
 button {
@@ -82,7 +78,7 @@ cursor: pointer;
 }
 
 button:hover {
-background: #f1f5f9;
+background: #eef4fa;
 }
 
 button:disabled {
@@ -90,318 +86,380 @@ opacity: 0.4;
 cursor: not-allowed;
 }
 
-.status {
+#status {
 font-size: 13px;
 color: #64748b;
+line-height: 1.6;
 }
 
-.summary {
+.cards {
 display: grid;
-grid-template-columns: repeat(3, minmax(0, 1fr));
-gap: 12px;
-margin-bottom: 20px;
-}
-
-.stat,
-.panel {
-border: 1px solid #e3eaf2;
-border-radius: 15px;
-background: #fff;
-}
-
-.stat {
-padding: 18px;
-}
-
-.stat strong {
-display: block;
-font-size: 25px;
-margin: 6px 0;
-}
-
-.stat small {
-color: #64748b;
-}
-
-.grid {
-display: grid;
-grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+grid-template-columns: repeat(3, 1fr);
 gap: 18px;
+margin-bottom: 25px;
+}
+
+.card {
+border: 1px solid #e4eaf1;
+border-radius: 12px;
+padding: 22px;
+background: #ffffff;
+}
+
+.card-title {
+font-size: 13px;
+color: #8492a6;
+}
+
+.card-value {
+font-size: 26px;
+font-weight: bold;
+margin-top: 12px;
+overflow-wrap: anywhere;
+}
+
+.card-detail {
+margin-top: 8px;
+color: #718096;
+font-size: 12px;
+}
+
+.dashboard {
+display: grid;
+grid-template-columns: 1.25fr 1fr;
+gap: 22px;
 }
 
 .panel {
-padding: 20px;
+border: 1px solid #e4eaf1;
+border-radius: 12px;
+padding: 25px;
 min-width: 0;
 }
 
+.description {
+color: #718096;
+font-size: 13px;
+line-height: 1.7;
+margin-bottom: 25px;
+}
+
 .rank-list {
-position: relative;
 min-height: 530px;
-overflow: hidden;
 }
 
 .rank-row {
-position: absolute;
-left: 0;
-right: 0;
-height: 46px;
 display: grid;
-grid-template-columns: 32px 132px minmax(0, 1fr) 104px;
-gap: 8px;
+grid-template-columns: 30px 125px minmax(0, 1fr) 95px;
 align-items: center;
-transition:
-transform 900ms cubic-bezier(.2, .8, .2, 1),
-opacity 500ms;
+gap: 8px;
+margin-bottom: 15px;
+min-height: 35px;
 }
 
-.rank-number {
-color: #7c8da0;
-font-weight: 800;
+.rank {
+color: #8795a8;
+font-weight: bold;
+font-size: 14px;
 }
 
 .country {
-white-space: nowrap;
-overflow: hidden;
-text-overflow: ellipsis;
 font-size: 13px;
-font-weight: 650;
+font-weight: bold;
+overflow-wrap: anywhere;
 }
 
-.track {
-height: 24px;
-background: #f1f5f9;
+.bar-background {
+width: 100%;
+height: 23px;
+background: #f0f3f7;
 border-radius: 5px;
 overflow: hidden;
 }
 
-.fill {
+.bar {
 height: 100%;
 width: 0;
 border-radius: 5px;
-transition: width 900ms cubic-bezier(.2, .8, .2, 1);
+transition: width 0.8s ease;
 }
 
-.value {
-text-align: right;
-font-variant-numeric: tabular-nums;
+.number {
 font-size: 12px;
-font-weight: 700;
+text-align: right;
+font-weight: bold;
+font-variant-numeric: tabular-nums;
 }
 
 .compare-controls {
 display: flex;
-gap: 10px;
 flex-wrap: wrap;
-margin-bottom: 16px;
+gap: 12px;
+margin-bottom: 20px;
 }
 
 .compare-controls label {
-font-size: 13px;
-color: #475569;
 display: flex;
 flex-direction: column;
-gap: 5px;
+gap: 7px;
+font-size: 13px;
+color: #718096;
 }
 
 .compare-controls select {
-max-width: 220px;
+max-width: 200px;
 }
 
-.chart-wrap {
+.chart-container {
 width: 100%;
 overflow-x: auto;
 }
 
-svg {
+#trendChart {
 display: block;
 width: 100%;
+min-width: 300px;
 height: auto;
-min-width: 320px;
 }
 
 .legend {
 display: flex;
-gap: 16px;
 flex-wrap: wrap;
-font-size: 12px;
-margin-top: 8px;
+gap: 15px;
+margin-top: 15px;
+font-size: 13px;
 }
 
-.dot {
-display: inline-block;
-width: 9px;
-height: 9px;
+.legend-item {
+display: flex;
+align-items: center;
+gap: 7px;
+}
+
+.legend-color {
+width: 11px;
+height: 11px;
 border-radius: 50%;
-margin-right: 5px;
 }
 
 .notice {
-margin-top: 20px;
-padding: 15px 18px;
-background: #f8fafc;
-border-left: 3px solid #7b94b1;
-color: #475569;
+margin-top: 25px;
+padding: 20px;
+background: #f7f9fc;
+border-left: 4px solid #7898ba;
 font-size: 13px;
-line-height: 1.8;
+line-height: 1.9;
+color: #526277;
 }
 
 footer {
-margin-top: 20px;
+margin-top: 35px;
+padding-top: 20px;
+border-top: 1px solid #e5eaf0;
 font-size: 12px;
-line-height: 1.8;
-color: #64748b;
+line-height: 2;
+color: #718096;
 }
 
-a {
-color: #315d89;
+footer a {
+color: #4879a8;
 }
 
-.empty {
+.message {
 padding: 35px 10px;
-color: #64748b;
 text-align: center;
+color: #718096;
+line-height: 1.8;
+font-size: 14px;
 }
 
-@media (max-width: 850px) {
-.grid {
+.error {
+color: #b45353;
+}
+
+@media (max-width: 900px) {
+
+.dashboard {
 grid-template-columns: 1fr;
 }
 
-.summary {
-grid-template-columns: 1fr 1fr;
+.cards {
+grid-template-columns: 1fr;
+}
+
+}
+
+@media (max-width: 500px) {
+
+.container {
+padding: 25px 12px;
+}
+
+h1 {
+font-size: 27px;
+}
+
+.panel {
+padding: 15px;
 }
 
 .rank-row {
-grid-template-columns: 25px 105px minmax(0, 1fr) 88px;
+grid-template-columns: 22px 85px minmax(0, 1fr) 75px;
 gap: 5px;
 }
 
 .country {
-font-size: 12px;
-}
-
-.value {
 font-size: 11px;
 }
+
+.number {
+font-size: 10px;
 }
 
-@media (max-width: 450px) {
-main {
-padding: 18px 12px;
 }
 
-.panel {
-padding: 13px;
-}
-
-.summary {
-grid-template-columns: 1fr;
-}
-
-.rank-row {
-grid-template-columns: 22px 86px minmax(0, 1fr) 75px;
-}
-
-.rank-list {
-min-height: 520px;
-}
-}
 </style>
+
 </head>
 
 <body>
 
-<main>
+<div class="container">
 
 <header>
-<div class="eyebrow">
+
+<div class="english-title">
 GLOBAL TOURISM DATA · 2007—2026
 </div>
 
 <h1>全球最多國際旅客造訪的國家</h1>
 
-<div class="sub">
+<div class="subtitle">
 The Most Visited Countries in the World
 <br>
 國際觀光旅客抵達人次
-（International tourism, number of arrivals）
+（International Tourism Arrivals）
 </div>
+
 </header>
+
 
 <!-- 年份控制 -->
 
 <div class="controls">
 
-<label for="year">選擇年份</label>
+<label for="yearSelect">選擇年份</label>
 
-<select id="year"></select>
+<select id="yearSelect">
+<option>載入中...</option>
+</select>
 
-<button id="prev" type="button">
+<button id="prevBtn" disabled>
 ← 上一年
 </button>
 
-<button id="next" type="button">
+<button id="nextBtn" disabled>
 下一年 →
 </button>
 
-<span class="status" id="status" role="status">
-正在讀取世界銀行官方資料……
+<button id="reloadBtn">
+重新載入資料
+</button>
+
+<span id="status" role="status">
+正在連線至世界銀行...
 </span>
 
 </div>
 
+
 <!-- 統計摘要 -->
 
-<div class="summary">
+<div class="cards">
 
-<div class="stat">
-<small>目前年度</small>
-<strong id="yearCard">—</strong>
-<small>依官方已公布資料顯示</small>
+<div class="card">
+
+<div class="card-title">
+目前年度
 </div>
 
-<div class="stat">
-<small>當年排名第一</small>
-<strong id="leader">—</strong>
-<small id="leaderCount">
+<div class="card-value" id="currentYear">
+—
+</div>
+
+<div class="card-detail">
+國際觀光統計
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-title">
+當年度排名第一
+</div>
+
+<div class="card-value" id="topCountry">
+—
+</div>
+
+<div class="card-detail" id="topValue">
 國際旅客抵達人次
-</small>
-</div>
-
-<div class="stat">
-<small>有資料的國家／經濟體</small>
-<strong id="coverage">—</strong>
-<small>不含世界銀行統計群組</small>
 </div>
 
 </div>
 
-<!-- 圖表區域 -->
 
-<div class="grid">
+<div class="card">
+
+<div class="card-title">
+當年度有資料的國家／經濟體
+</div>
+
+<div class="card-value" id="countryCount">
+—
+</div>
+
+<div class="card-detail">
+不包含世界銀行地區及收入群組
+</div>
+
+</div>
+
+</div>
+
+
+<!-- 主要圖表 -->
+
+<div class="dashboard">
 
 <section class="panel">
 
-<h2>全球前 10 名排行榜</h2>
+<h2>全球前10名排行榜</h2>
 
-<p class="hint">
-切換年份後，長條圖會依人次重新排序。
+<p class="description">
+依照各年度國際觀光旅客抵達人次排序。
+切換年份即可查看不同年度的排名。
 </p>
 
-<div class="rank-list" id="ranks">
-<div class="empty">
-資料載入中……
+<div id="rankList" class="rank-list">
+
+<div class="message">
+正在讀取官方統計資料...
 </div>
+
 </div>
 
 </section>
+
 
 <section class="panel">
 
 <h2>國家歷年趨勢比較</h2>
 
-<p class="hint">
-選擇兩個國家，比較 2007 年以來的旅客抵達人次。
+<p class="description">
+選擇兩個國家，比較2007年至2026年的國際旅客抵達人次。
 </p>
 
 <div class="compare-controls">
@@ -418,10 +476,15 @@ The Most Visited Countries in the World
 
 </div>
 
-<div class="chart-wrap" id="trend">
-<div class="empty">
-資料載入中……
-</div>
+<div class="chart-container">
+
+<svg
+id="trendChart"
+viewBox="0 0 550 340"
+role="img"
+aria-label="國際旅客抵達人次趨勢折線圖">
+</svg>
+
 </div>
 
 <div class="legend" id="legend"></div>
@@ -430,484 +493,732 @@ The Most Visited Countries in the World
 
 </div>
 
+
 <!-- 資料說明 -->
 
 <div class="notice" id="notice">
 
-統計注意：2007–2026 是研究範圍，
-不代表每一年都有完整資料。
+本網站使用世界銀行官方統計資料。
 
-缺少官方數據的年份與國家，
-不會以 0 或推估值代替。
+研究範圍為2007年至2026年。
+
+各國資料更新時間不同，
+因此部分年份可能尚未公布完整統計。
 
 </div>
 
+
 <footer>
 
-資料來源：
+<strong>資料來源 Data Source</strong>
+
+<br>
+
+World Bank — International tourism, number of arrivals
+
+<br>
+
+指標代碼：ST.INT.ARVL
+
+<br>
 
 <a
 href="https://data.worldbank.org/indicator/ST.INT.ARVL"
 target="_blank"
-rel="noopener"
->
-World Bank · ST.INT.ARVL
+rel="noopener noreferrer">
+世界銀行官方統計資料
 </a>
-
-（國際觀光旅客抵達人次）
 
 <br>
 
 <a
 href="https://api.worldbank.org/v2/country?format=json"
 target="_blank"
-rel="noopener"
->
-World Bank Country Metadata
+rel="noopener noreferrer">
+世界銀行國家分類資料
 </a>
 
 <br><br>
 
-資料來源可能包含 UN Tourism 及其他官方統計機構。
-
-國家／經濟體定義依世界銀行資料分類，
-部分經濟體可能單獨列示。
-
-各國統計口徑與更新時間可能不同，
-排行榜僅比較有報告數值的項目。
-
-<br>
-
-本網站即時取得官方 API 資料，需要連接網路。
-
-2026 年尚未結束，
-全年資料如未公布則不呈現排名。
+註：不同國家／經濟體的觀光統計口徑可能有所差異。
+本網站不自行補造缺少的統計數據。
 
 </footer>
 
-</main>
+</div>
+
 
 <script>
 
-(() => {
-
 "use strict";
 
-// ====================================
-// 基本設定
-// ====================================
+/* =========================
+基本設定
+========================= */
 
-const START = 2007;
-const END = 2026;
+const START_YEAR = 2007;
+const END_YEAR = 2026;
+
+const API_BASE =
+"https://api.worldbank.org/v2";
+
 const INDICATOR = "ST.INT.ARVL";
 
-const $ = id => document.getElementById(id);
-
-const fmt = n =>
-Math.round(n).toLocaleString("en-US");
-
-const palette = [
-"#5C8CC8",
-"#E9A45B",
-"#64A99A",
-"#AF83BD",
-"#D77F88",
-"#8B9CC4",
-"#C7A64F",
-"#76A6B2",
-"#9B9C7D",
-"#BC8F73"
+const COLORS = [
+"#6B9AC4",
+"#E8A16B",
+"#80B9A1",
+"#B49AC9",
+"#E28D9B",
+"#91A8CF",
+"#C7B46C",
+"#75B8BE",
+"#A5AD8D",
+"#C89B86"
 ];
 
-let countries = [];
-let byYear = new Map();
-let series = new Map();
+const $ = id =>
+document.getElementById(id);
 
-let year = 2024;
-let validYears = [];
-let currentRanks = new Map();
+let countryMap = new Map();
 
-const label = c => c.name;
+let yearlyData = new Map();
+
+let countryHistory = new Map();
+
+let availableYears = [];
+
+let selectedYear = null;
+
+let loading = false;
 
 
-// ====================================
-// 取得世界銀行官方資料
-// ====================================
+/* =========================
+數字格式
+========================= */
 
-async function getJSON(url) {
+function formatNumber(value) {
 
-const ctrl = new AbortController();
+return Math.round(value)
+.toLocaleString("en-US");
 
-const timer = setTimeout(
-() => ctrl.abort(),
-18000
-);
+}
+
+
+/* =========================
+安全取得 API
+========================= */
+
+async function fetchJSON(url) {
+
+const controller =
+new AbortController();
+
+const timeout = setTimeout(() => {
+controller.abort();
+}, 30000);
 
 try {
 
 const response = await fetch(url, {
-signal: ctrl.signal
+signal: controller.signal
 });
 
 if (!response.ok) {
-throw Error("HTTP " + response.status);
+
+throw new Error(
+"HTTP " + response.status
+);
+
 }
 
-return await response.json();
+const data = await response.json();
+
+if (
+!Array.isArray(data) ||
+!Array.isArray(data[1])
+) {
+
+const message =
+data?.[0]?.message?.[0]?.value;
+
+throw new Error(
+message || "API 資料格式錯誤"
+);
+
+}
+
+return data;
 
 } finally {
 
-clearTimeout(timer);
+clearTimeout(timeout);
 
 }
 
 }
 
 
-// ====================================
-// 讀取分頁資料
-// ====================================
+/* =========================
+取得所有分頁
+========================= */
 
-async function paged(url) {
+async function fetchAllPages(baseURL) {
 
-const first = await getJSON(
-url + "&page=1"
+const separator =
+baseURL.includes("?") ? "&" : "?";
+
+const firstURL =
+baseURL + separator + "page=1";
+
+const first = await fetchJSON(firstURL);
+
+const totalPages =
+Number(first[0].pages) || 1;
+
+let results = [...first[1]];
+
+/*
+同時最多讀取4頁，
+避免一次發送太多請求。
+*/
+
+for (
+let start = 2;
+start <= totalPages;
+start += 4
+) {
+
+const end = Math.min(
+start + 3,
+totalPages
 );
+
+const requests = [];
+
+for (
+let page = start;
+page <= end;
+page++
+) {
+
+requests.push(
+
+fetchJSON(
+baseURL +
+separator +
+"page=" +
+page
+)
+
+);
+
+}
+
+const pages =
+await Promise.all(requests);
+
+pages.forEach(result => {
+
+results.push(...result[1]);
+
+});
+
+}
+
+return results;
+
+}
+
+
+/* =========================
+讀取國家分類
+========================= */
+
+async function loadCountries() {
+
+const url =
+API_BASE +
+"/country?format=json&per_page=400";
+
+const rows = await fetchAllPages(url);
+
+countryMap.clear();
+
+rows.forEach(country => {
+
+/*
+世界銀行 region.id = NA
+通常代表統計群組，
+不是單一國家／經濟體。
+*/
 
 if (
-!Array.isArray(first) ||
-!Array.isArray(first[1])
+!country.region ||
+country.region.id === "NA"
 ) {
-throw new Error("API 回傳格式不正確");
+return;
 }
 
-const pages = Number(first[0].pages) || 1;
+const iso3 = country.id;
 
-const output = [...first[1]];
+countryMap.set(iso3, {
 
-for (let page = 2; page <= pages; page++) {
+id: iso3,
 
-const result = await getJSON(
-url + "&page=" + page
+name: country.name,
+
+iso2: country.iso2Code
+
+});
+
+});
+
+if (countryMap.size === 0) {
+
+throw new Error(
+"無法取得有效的國家分類資料"
 );
 
-if (Array.isArray(result[1])) {
-output.push(...result[1]);
 }
 
 }
 
-return output;
+
+/* =========================
+讀取觀光統計資料
+========================= */
+
+async function loadTourismData() {
+
+const url =
+API_BASE +
+"/country/all/indicator/" +
+INDICATOR +
+"?format=json" +
+"&per_page=5000" +
+"&date=" +
+START_YEAR +
+":" +
+END_YEAR;
+
+const rows = await fetchAllPages(url);
+
+yearlyData.clear();
+
+countryHistory.clear();
+
+rows.forEach(row => {
+
+/*
+指標資料使用 countryiso3code。
+國家分類資料使用 country.id。
+
+兩者均使用 ISO3 代碼對應。
+*/
+
+const iso3 =
+row.countryiso3code;
+
+const year =
+Number(row.date);
+
+const value =
+Number(row.value);
+
+if (!countryMap.has(iso3)) {
+return;
+}
+
+if (
+!Number.isInteger(year) ||
+year < START_YEAR ||
+year > END_YEAR
+) {
+return;
+}
+
+/*
+null 代表沒有資料，
+不可以當成0。
+*/
+
+if (
+row.value === null ||
+row.value === undefined ||
+!Number.isFinite(value) ||
+value < 0
+) {
+return;
+}
+
+const country =
+countryMap.get(iso3);
+
+const item = {
+
+id: iso3,
+
+name: country.name,
+
+iso2: country.iso2,
+
+value: value
+
+};
+
+if (!yearlyData.has(year)) {
+
+yearlyData.set(year, []);
 
 }
 
-// ====================================
-// 下拉式選單
-// ====================================
+yearlyData.get(year).push(item);
 
-function populate(select, items) {
+if (!countryHistory.has(iso3)) {
 
-select.replaceChildren(
+countryHistory.set(
+iso3,
+new Map()
+);
 
-...items.map(([value, title]) => {
+}
+
+countryHistory
+.get(iso3)
+.set(year, value);
+
+});
+
+/*
+每一年只保留實際有資料的國家。
+不要求一定要10個國家，
+但不足10個時會顯示提醒。
+*/
+
+availableYears = [];
+
+for (
+let year = START_YEAR;
+year <= END_YEAR;
+year++
+) {
+
+const data =
+yearlyData.get(year) || [];
+
+if (data.length > 0) {
+
+data.sort(
+(a, b) => b.value - a.value
+);
+
+availableYears.push(year);
+
+}
+
+}
+
+if (availableYears.length === 0) {
+
+throw new Error(
+"沒有讀取到可用的觀光統計資料"
+);
+
+}
+
+}
+
+
+/* =========================
+建立年份選單
+========================= */
+
+function buildYearOptions() {
+
+const select = $("yearSelect");
+
+select.innerHTML = "";
+
+for (
+let year = START_YEAR;
+year <= END_YEAR;
+year++
+) {
 
 const option =
 document.createElement("option");
 
-option.value = value;
-option.textContent = title;
+option.value = year;
 
-return option;
+const hasData =
+availableYears.includes(year);
 
-})
+option.textContent =
+hasData
+? String(year)
+: year + "（尚無資料）";
 
-);
+option.disabled = !hasData;
+
+select.appendChild(option);
+
+}
+
+selectedYear =
+availableYears[availableYears.length - 1];
+
+select.value = selectedYear;
+
+updateButtons();
 
 }
 
 
-// ====================================
-// 年份按鈕狀態
-// ====================================
+/* =========================
+更新上一年／下一年按鈕
+========================= */
 
-function updateControls() {
+function updateButtons() {
 
-const index = validYears.indexOf(year);
+const index =
+availableYears.indexOf(selectedYear);
 
-$("prev").disabled = index <= 0;
+$("prevBtn").disabled =
+index <= 0;
 
-$("next").disabled =
-index < 0 ||
-index >= validYears.length - 1;
-
-}
-
-
-// ====================================
-// 取得指定年份排行榜
-// ====================================
-
-function dataFor(y) {
-
-return (byYear.get(y) || [])
-.slice()
-.sort((a, b) => b.value - a.value);
+$("nextBtn").disabled =
+index === -1 ||
+index >= availableYears.length - 1;
 
 }
 
 
-// ====================================
-// 繪製前十名長條圖
-// ====================================
+/* =========================
+國家顏色
+========================= */
 
-function renderRanks() {
+function getCountryColor(id) {
 
-const all = dataFor(year);
+let total = 0;
 
-const top = all.slice(0, 10);
+for (const character of id) {
 
-const max = top[0]?.value || 1;
+total += character.charCodeAt(0);
 
-const root = $("ranks");
+}
 
-$("yearCard").textContent =
-String(year);
+return COLORS[total % COLORS.length];
 
-$("leader").textContent =
-top[0] ? label(top[0]) : "尚無資料";
+}
 
-$("leaderCount").textContent =
-top[0]
-? fmt(top[0].value) + " 人次"
-: "尚未公布";
 
-$("coverage").textContent =
-String(all.length);
+/* =========================
+繪製排行榜
+========================= */
 
-if (!top.length) {
+function renderRanking() {
 
-root.innerHTML = `
-<div class="empty">
-這一年沒有可用的官方年度資料。
-</div>
-`;
+const data =
+yearlyData.get(selectedYear) || [];
 
-currentRanks.clear();
+const top10 = data.slice(0, 10);
+
+$("currentYear").textContent =
+selectedYear;
+
+$("countryCount").textContent =
+data.length;
+
+$("topCountry").textContent =
+top10.length
+? top10[0].name
+: "尚無資料";
+
+$("topValue").textContent =
+top10.length
+? formatNumber(top10[0].value) +
+" 人次"
+: "尚無統計";
+
+const container = $("rankList");
+
+container.innerHTML = "";
+
+if (top10.length === 0) {
+
+container.innerHTML =
+'<div class="message">這一年尚無統計資料。</div>';
 
 return;
 
 }
 
-const topIds =
-new Set(top.map(d => d.id));
+const maxValue =
+top10[0].value || 1;
 
-// 移除不在前十名的國家
+top10.forEach((country, index) => {
 
-for (const [id, element] of currentRanks) {
-
-if (!topIds.has(id)) {
-
-element.style.opacity = "0";
-
-element.style.transform =
-"translateY(510px)";
-
-setTimeout(() => {
-
-if (element.parentNode) {
-element.remove();
-}
-
-}, 950);
-
-currentRanks.delete(id);
-
-}
-
-}
-
-// 更新前十名
-
-top.forEach((d, i) => {
-
-let row = currentRanks.get(d.id);
-
-if (!row) {
-
-row = document.createElement("div");
+const row =
+document.createElement("div");
 
 row.className = "rank-row";
 
-row.style.opacity = "0";
-
-row.style.transform =
-"translateY(510px)";
-
 const rank =
-document.createElement("span");
+document.createElement("div");
 
-rank.className = "rank-number";
+rank.className = "rank";
+
+rank.textContent = index + 1;
 
 const name =
-document.createElement("span");
+document.createElement("div");
 
 name.className = "country";
 
-const track =
+name.textContent = country.name;
+
+const background =
 document.createElement("div");
 
-track.className = "track";
+background.className =
+"bar-background";
 
-const fill =
+const bar =
 document.createElement("div");
 
-fill.className = "fill";
+bar.className = "bar";
 
-track.append(fill);
+bar.style.background =
+getCountryColor(country.id);
 
-const value =
-document.createElement("span");
+background.appendChild(bar);
 
-value.className = "value";
+const number =
+document.createElement("div");
+
+number.className = "number";
+
+number.textContent =
+formatNumber(country.value);
 
 row.append(
 rank,
 name,
-track,
-value
+background,
+number
 );
 
-root.append(row);
+container.appendChild(row);
 
-currentRanks.set(d.id, row);
-
-}
-
-row.children[0].textContent =
-i + 1;
-
-row.children[1].textContent =
-label(d);
-
-row.children[1].title =
-label(d);
-
-row.children[3].textContent =
-fmt(d.value);
-
-const colorIndex = Math.abs(
-
-[...d.id].reduce(
-(sum, character) =>
-sum + character.charCodeAt(0),
-0
-)
-
-) % palette.length;
-
-row.children[2].firstChild
-.style.background =
-palette[colorIndex];
+/*
+下一個畫面更新週期才改變寬度，
+讓長條圖產生動畫。
+*/
 
 requestAnimationFrame(() => {
 
-row.style.opacity = "1";
+requestAnimationFrame(() => {
 
-row.style.transform =
-`translateY(${i * 51}px)`;
+bar.style.width =
+(
+country.value /
+maxValue *
+100
+) + "%";
 
-row.children[2].firstChild
-.style.width =
-(d.value / max * 100) + "%";
+});
 
 });
 
 });
 
-updateControls();
+if (data.length < 10) {
+
+const warning =
+document.createElement("div");
+
+warning.className = "message";
+
+warning.textContent =
+"本年度僅有 " +
+data.length +
+" 個國家／經濟體提供資料，" +
+"不足以形成完整前10名。";
+
+container.appendChild(warning);
+
+}
 
 }
 
 
-// ====================================
-// 繪製國家趨勢折線圖
-// ====================================
+/* =========================
+建立國家比較選單
+========================= */
 
-function renderTrend() {
+function buildCountryOptions() {
 
-const a = $("countryA").value;
-const b = $("countryB").value;
-
-const items = [a, b].filter(Boolean);
-
-const colors = [
-"#3D79B9",
-"#E69B53"
-];
-
-const W = 540;
-const H = 315;
-
-const L = 70;
-const R = 18;
-const T = 22;
-const B = 46;
-
-const years = Array.from(
-{ length: END - START + 1 },
-(_, i) => START + i
+const availableCountries =
+[...countryMap.values()]
+.filter(country =>
+countryHistory.has(country.id)
+)
+.sort((a, b) =>
+a.name.localeCompare(b.name)
 );
 
-const values = items.flatMap(id =>
+const selectA = $("countryA");
+const selectB = $("countryB");
 
-years
-.map(y => series.get(id)?.get(y))
-.filter(v => Number.isFinite(v))
+selectA.innerHTML = "";
+selectB.innerHTML = "";
 
-);
+availableCountries.forEach(country => {
 
-const vmax =
-Math.max(...values, 1) * 1.1;
+const optionA =
+document.createElement("option");
 
-const x = y =>
-L +
-(y - START) /
-(END - START) *
-(W - L - R);
+optionA.value = country.id;
+optionA.textContent = country.name;
 
-const py = v =>
-H - B -
-v / vmax * (H - T - B);
+const optionB =
+optionA.cloneNode(true);
 
-const svg = document.createElementNS(
-"http://www.w3.org/2000/svg",
-"svg"
-);
+selectA.appendChild(optionA);
+selectB.appendChild(optionB);
 
-svg.setAttribute(
-"viewBox",
-`0 0 ${W} ${H}`
-);
+});
 
-svg.setAttribute(
-"role",
-"img"
-);
+const ids =
+availableCountries.map(c => c.id);
 
-svg.setAttribute(
-"aria-label",
-"國際旅客抵達人次歷年趨勢折線圖"
-);
+selectA.value =
+ids.includes("FRA")
+? "FRA"
+: ids[0] || "";
 
-function node(tag, attrs, text) {
+selectB.value =
+ids.includes("ESP")
+? "ESP"
+: ids[1] || ids[0] || "";
+
+}
+
+
+/* =========================
+SVG工具
+========================= */
+
+function createSVGElement(tag, attributes = {}) {
 
 const element =
 document.createElementNS(
-svg.namespaceURI,
+"http://www.w3.org/2000/svg",
 tag
 );
 
-Object.entries(attrs || {})
+Object.entries(attributes)
 .forEach(([key, value]) => {
 
 element.setAttribute(
@@ -917,467 +1228,548 @@ value
 
 });
 
-if (text !== undefined) {
-element.textContent = text;
-}
-
-svg.append(element);
-
 return element;
 
 }
 
-// 水平格線
 
-for (let i = 0; i <= 4; i++) {
+/* =========================
+繪製趨勢折線圖
+========================= */
 
-const value = vmax * i / 4;
+function renderTrend() {
 
-const y = py(value);
+const svg = $("trendChart");
 
-node("line", {
-x1: L,
-y1: y,
-x2: W - R,
-y2: y,
-stroke: "#e5eaf0"
-});
+svg.innerHTML = "";
 
-node("text", {
-x: L - 9,
-y: y + 4,
-"text-anchor": "end",
-fill: "#64748b",
-"font-size": 11
-},
-(value / 1000000).toFixed(0) + "M"
-);
+const idA = $("countryA").value;
+const idB = $("countryB").value;
 
-}
-
-// 年份標籤
-
-for (
-let y = START;
-y <= END;
-y += 3
-) {
-
-node("text", {
-x: x(y),
-y: H - 18,
-"text-anchor": "middle",
-fill: "#64748b",
-"font-size": 11
-}, y);
-
-}
-
-// 繪製兩個國家的線條
-
-items.forEach((id, index) => {
-
-const data =
-series.get(id) || new Map();
-
-let path = "";
-let active = false;
-
-years.forEach(y => {
-
-const value = data.get(y);
-
-if (Number.isFinite(value)) {
-
-path +=
-(active ? " L" : " M") +
-x(y).toFixed(1) +
-" " +
-py(value).toFixed(1);
-
-active = true;
-
-} else {
-
-active = false;
-
-}
-
-});
-
-node("path", {
-d: path,
-fill: "none",
-stroke: colors[index],
-"stroke-width": 3,
-"stroke-linecap": "round",
-"stroke-linejoin": "round"
-});
-
-// 每年的數據點
-
-years.forEach(y => {
-
-const value = data.get(y);
-
-if (Number.isFinite(value)) {
-
-const circle = node("circle", {
-cx: x(y),
-cy: py(value),
-r: 3,
-fill: colors[index]
-});
-
-const title =
-document.createElementNS(
-svg.namespaceURI,
-"title"
-);
-
-const countryName =
-countries.find(
-c => c.id === id
-)?.name || id;
-
-title.textContent =
-`${countryName} ${y}：${fmt(value)} 人次`;
-
-circle.append(title);
-
-}
-
-});
-
-});
-
-$("trend").replaceChildren(svg);
-
-// 圖例
-
-$("legend").replaceChildren(
-
-...items.map((id, index) => {
-
-const span =
-document.createElement("span");
-
-const dot =
-document.createElement("i");
-
-dot.className = "dot";
-
-dot.style.background =
-colors[index];
-
-const countryName =
-countries.find(
-c => c.id === id
-)?.name || id;
-
-span.append(
-dot,
-document.createTextNode(countryName)
-);
-
-return span;
-
-})
-
-);
-
-}
-
-
-// ====================================
-// 切換年份
-// ====================================
-
-function setYear(selectedYear) {
-
-if (!validYears.includes(selectedYear)) {
+if (!idA || !idB) {
 return;
 }
 
-year = selectedYear;
+const width = 550;
+const height = 340;
 
-$("year").value =
-String(selectedYear);
+const left = 72;
+const right = 20;
+const top = 25;
+const bottom = 50;
 
-renderRanks();
+const chartWidth =
+width - left - right;
 
-renderTrend();
+const chartHeight =
+height - top - bottom;
+
+const years = [];
+
+for (
+let y = START_YEAR;
+y <= END_YEAR;
+y++
+) {
+years.push(y);
+}
+
+const historyA =
+countryHistory.get(idA) || new Map();
+
+const historyB =
+countryHistory.get(idB) || new Map();
+
+const values = [];
+
+years.forEach(year => {
+
+const a = historyA.get(year);
+const b = historyB.get(year);
+
+if (Number.isFinite(a)) {
+values.push(a);
+}
+
+if (Number.isFinite(b)) {
+values.push(b);
+}
+
+});
+
+if (values.length === 0) {
+return;
+}
+
+const maxValue =
+Math.max(...values, 1) * 1.1;
+
+const xScale = year => {
+
+return left +
+(
+(year - START_YEAR) /
+(END_YEAR - START_YEAR)
+) * chartWidth;
+
+};
+
+const yScale = value => {
+
+return top +
+chartHeight -
+(value / maxValue) *
+chartHeight;
+
+};
+
+/*
+水平格線與Y軸
+*/
+
+for (let i = 0; i <= 5; i++) {
+
+const value =
+maxValue * i / 5;
+
+const y =
+yScale(value);
+
+const line =
+createSVGElement("line", {
+
+x1: left,
+y1: y,
+x2: width - right,
+y2: y,
+
+stroke: "#e6ebf2",
+"stroke-width": 1
+
+});
+
+svg.appendChild(line);
+
+const text =
+createSVGElement("text", {
+
+x: left - 10,
+y: y + 4,
+
+"text-anchor": "end",
+
+"font-size": 11,
+
+fill: "#718096"
+
+});
+
+text.textContent =
+(value / 1000000).toFixed(0) +
+"M";
+
+svg.appendChild(text);
+
+}
+
+/*
+X軸年份
+*/
+
+for (
+let year = START_YEAR;
+year <= END_YEAR;
+year += 3
+) {
+
+const text =
+createSVGElement("text", {
+
+x: xScale(year),
+
+y: height - 18,
+
+"text-anchor": "middle",
+
+"font-size": 11,
+
+fill: "#718096"
+
+});
+
+text.textContent = year;
+
+svg.appendChild(text);
+
+}
+
+/*
+畫一條國家的折線
+*/
+
+function drawLine(id, color) {
+
+const history =
+countryHistory.get(id) ||
+new Map();
+
+let path = "";
+
+let previousExists = false;
+
+years.forEach(year => {
+
+const value =
+history.get(year);
+
+if (!Number.isFinite(value)) {
+
+previousExists = false;
+return;
+
+}
+
+const x =
+xScale(year);
+
+const y =
+yScale(value);
+
+if (previousExists) {
+
+path +=
+" L " + x + " " + y;
+
+} else {
+
+path +=
+" M " + x + " " + y;
+
+}
+
+previousExists = true;
+
+});
+
+const line =
+createSVGElement("path", {
+
+d: path,
+
+fill: "none",
+
+stroke: color,
+
+"stroke-width": 3,
+
+"stroke-linecap": "round",
+
+"stroke-linejoin": "round"
+
+});
+
+svg.appendChild(line);
+
+/*
+每個年份的資料點
+*/
+
+years.forEach(year => {
+
+const value =
+history.get(year);
+
+if (!Number.isFinite(value)) {
+return;
+}
+
+const circle =
+createSVGElement("circle", {
+
+cx: xScale(year),
+
+cy: yScale(value),
+
+r: 3,
+
+fill: color
+
+});
+
+const title =
+createSVGElement("title");
+
+const countryName =
+countryMap.get(id)?.name || id;
+
+title.textContent =
+countryName +
+" " +
+year +
+"：" +
+formatNumber(value) +
+" 人次";
+
+circle.appendChild(title);
+
+svg.appendChild(circle);
+
+});
+
+}
+
+drawLine(idA, "#447FB8");
+drawLine(idB, "#E7A06C");
+
+/*
+圖例
+*/
+
+const legend = $("legend");
+
+legend.innerHTML = "";
+
+[
+[idA, "#447FB8"],
+[idB, "#E7A06C"]
+
+].forEach(([id, color]) => {
+
+const item =
+document.createElement("div");
+
+item.className = "legend-item";
+
+const dot =
+document.createElement("span");
+
+dot.className = "legend-color";
+
+dot.style.background = color;
+
+const text =
+document.createElement("span");
+
+text.textContent =
+countryMap.get(id)?.name || id;
+
+item.append(dot, text);
+
+legend.appendChild(item);
+
+});
 
 }
 
 
-// ====================================
-// 初始化網頁
-// ====================================
+/* =========================
+更新年份
+========================= */
 
-async function init() {
+function changeYear(year) {
+
+if (!availableYears.includes(year)) {
+return;
+}
+
+selectedYear = year;
+
+$("yearSelect").value = year;
+
+renderRanking();
+
+updateButtons();
+
+}
+
+
+/* =========================
+顯示錯誤
+========================= */
+
+function showError(error) {
+
+console.error(error);
+
+$("status").textContent =
+"資料讀取失敗：" +
+error.message;
+
+$("rankList").innerHTML =
+'<div class="message error">' +
+'無法載入世界銀行資料。' +
+'<br>請點擊「重新載入資料」再試一次。' +
+'<br>若持續失敗，請檢查瀏覽器Console。' +
+'</div>';
+
+$("notice").textContent =
+"目前無法取得官方統計資料。" +
+"請確認網路連線或稍後重試。";
+
+}
+
+
+/* =========================
+載入所有資料
+========================= */
+
+async function initialize() {
+
+if (loading) {
+return;
+}
+
+loading = true;
+
+$("reloadBtn").disabled = true;
+
+$("status").textContent =
+"正在讀取世界銀行官方資料...";
+
+$("rankList").innerHTML =
+'<div class="message">' +
+'正在載入統計資料，請稍候...' +
+'</div>';
 
 try {
 
-const [metadata, rows] =
-await Promise.all([
-
-paged(
-"https://api.worldbank.org/v2/country?format=json&per_page=400"
-),
-
-paged(
-`https://api.worldbank.org/v2/country/all/indicator/${INDICATOR}?format=json&per_page=20000&date=${START}:${END}`
-)
-
-]);
-
-// 排除世界銀行統計群組
-
-countries = metadata
-.filter(c => c.region?.id !== "NA")
-.map(c => ({
-id: c.id,
-name: c.name,
-iso2: c.iso2Code
-}));
-
-const allowed =
-new Set(countries.map(c => c.id));
-
-// 整理年度資料
-
-for (const row of rows) {
-
-const id = row.countryiso3code ||
-row.country?.id;
-
-const y =
-Number(row.date);
-
-const value =
-row.value;
-
-if (
-!allowed.has(id) ||
-!Number.isFinite(y) ||
-!Number.isFinite(value) ||
-value < 0
-) {
-continue;
-}
-
-const country =
-countries.find(
-c => c.id === id
-);
-
-if (!byYear.has(y)) {
-byYear.set(y, []);
-}
-
-byYear.get(y).push({
-id: id,
-name: country.name,
-value: value
-});
-
-if (!series.has(id)) {
-series.set(id, new Map());
-}
-
-series.get(id).set(y, value);
-
-}
-
-// 找出有足夠資料的年份
-
-validYears = Array.from(
-{ length: END - START + 1 },
-(_, i) => START + i
-).filter(
-y => (byYear.get(y) || []).length > 0
-);
-
-if (!validYears.length) {
-throw Error(
-"沒有找到足夠的年度國家資料"
-);
-}
-
-year = validYears.at(-1);
-
-// 建立年份選單
-
-populate(
-$("year"),
-
-Array.from(
-{ length: END - START + 1 },
-(_, i) => START + i
-).map(y => [
-
-String(y),
-
-String(y) +
-(
-validYears.includes(y)
-? ""
-: "（資料不足）"
-)
-
-])
-);
-
-for (const option of $("year").options) {
-
-if (
-!validYears.includes(
-Number(option.value)
-)
-) {
-
-option.disabled = true;
-
-}
-
-}
-
-// 建立國家選單
-
-const available = countries
-.filter(c => series.has(c.id))
-.sort(
-(a, b) =>
-a.name.localeCompare(b.name)
-);
-
-const options =
-available.map(c => [
-c.id,
-c.name
-]);
-
-populate(
-$("countryA"),
-options
-);
-
-populate(
-$("countryB"),
-options
-);
-
-// 預設比較法國與西班牙
-
-$("countryA").value =
-available.find(
-c => c.id === "FRA"
-)?.id ||
-available[0]?.id;
-
-$("countryB").value =
-available.find(
-c => c.id === "ESP"
-)?.id ||
-available[1]?.id ||
-available[0]?.id;
+await loadCountries();
 
 $("status").textContent =
-`官方資料載入完成 · 最新可比較年份：${year}`;
+"國家分類載入完成，正在取得觀光統計...";
 
-setYear(year);
+await loadTourismData();
 
-// 互動功能
+buildYearOptions();
 
-$("countryA").addEventListener(
-"change",
-renderTrend
-);
+buildCountryOptions();
 
-$("countryB").addEventListener(
-"change",
-renderTrend
-);
+changeYear(selectedYear);
 
-$("year").addEventListener(
+renderTrend();
+
+const latestYear =
+availableYears[
+availableYears.length - 1
+];
+
+$("status").textContent =
+"官方資料載入完成｜" +
+"最新有資料年份：" +
+latestYear;
+
+$("notice").textContent =
+"資料說明：本網站使用世界銀行 " +
+"ST.INT.ARVL 國際觀光旅客抵達人次指標。" +
+"研究範圍為2007年至2026年。" +
+"目前最新有資料年份為" +
+latestYear +
+"年。" +
+"各國更新時間不一定相同，" +
+"部分年度可能只有部分國家提供數據。" +
+"缺少的資料不會以0或自行推估值取代。" +
+"因此排行榜代表當年有回報數據的國家排序，" +
+"不一定等於全球完整排名。";
+
+} catch (error) {
+
+showError(error);
+
+} finally {
+
+loading = false;
+
+$("reloadBtn").disabled = false;
+
+}
+
+}
+
+
+/* =========================
+按鈕事件
+========================= */
+
+$("yearSelect").addEventListener(
 "change",
 event => {
 
-setYear(
+changeYear(
 Number(event.target.value)
 );
 
 }
 );
 
-$("prev").addEventListener(
+
+$("prevBtn").addEventListener(
 "click",
 () => {
 
 const index =
-validYears.indexOf(year);
-
-setYear(
-validYears[index - 1]
+availableYears.indexOf(
+selectedYear
 );
+
+if (index > 0) {
+
+changeYear(
+availableYears[index - 1]
+);
+
+}
 
 }
 );
 
-$("next").addEventListener(
+
+$("nextBtn").addEventListener(
 "click",
 () => {
 
 const index =
-validYears.indexOf(year);
+availableYears.indexOf(
+selectedYear
+);
 
-setYear(
-validYears[index + 1]
+if (
+index >= 0 &&
+index < availableYears.length - 1
+) {
+
+changeYear(
+availableYears[index + 1]
 );
 
 }
+
+}
 );
 
-$("notice").textContent =
-`統計說明：研究範圍為 ${START}–${END} 年。` +
-`最新有至少 10 個國家／經濟體回報資料的年份為 ${validYears.at(-1)} 年；` +
-`不代表所有國家資料都已完整。` +
-`未公布的年份不可當作實際排名。` +
-`缺漏數值不補零、不插值；` +
-`不同國家的統計口徑可能不同。`;
 
-} catch (error) {
+$("countryA").addEventListener(
+"change",
+renderTrend
+);
 
-$("status").textContent =
-"資料載入失敗：" +
-error.message;
 
-$("ranks").innerHTML = `
-<div class="empty">
-無法連線至世界銀行 API。
-請確認網路，
-或將網站發布到 GitHub Pages 後重新整理。
-</div>
-`;
+$("countryB").addEventListener(
+"change",
+renderTrend
+);
 
-$("trend").innerHTML = `
-<div class="empty">
-暫無資料
-</div>
-`;
 
-console.error(error);
+$("reloadBtn").addEventListener(
+"click",
+initialize
+);
 
-}
 
-}
+/* =========================
+啟動網站
+========================= */
 
-// 啟動網頁
-
-init();
-
-})();
+initialize();
 
 </script>
 
