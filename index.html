@@ -570,6 +570,39 @@ clearTimeout(timer);
 
 async function paged(url) {
 
+const first = await getJSON(
+url + "&page=1"
+);
+
+if (
+!Array.isArray(first) ||
+!Array.isArray(first[1])
+) {
+throw new Error("API 回傳格式不正確");
+}
+
+const pages = Number(first[0].pages) || 1;
+
+const output = [...first[1]];
+
+for (let page = 2; page <= pages; page++) {
+
+const result = await getJSON(
+url + "&page=" + page
+);
+
+if (Array.isArray(result[1])) {
+output.push(...result[1]);
+}
+
+}
+
+return output;
+
+}
+
+
+
 let first = await getJSON(
 url + "&page=1"
 );
@@ -1159,8 +1192,8 @@ new Set(countries.map(c => c.id));
 
 for (const row of rows) {
 
-const id =
-row.countryiso3code;
+const id = row.countryiso3code ||
+row.country?.id;
 
 const y =
 Number(row.date);
@@ -1206,7 +1239,7 @@ validYears = Array.from(
 { length: END - START + 1 },
 (_, i) => START + i
 ).filter(
-y => (byYear.get(y) || []).length >= 10
+y => (byYear.get(y) || []).length > 0
 );
 
 if (!validYears.length) {
